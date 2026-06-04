@@ -1,0 +1,26 @@
+# ClinicDesk root .htaccess
+#
+# Future responsibility:
+#  - Route all non-existing-file requests through the front controller so the
+#    app can use clean (page, action) routing.
+#  - Apply baseline security headers.
+#
+# For now this only ensures requests fall back to index.php while leaving real
+# files (assets, etc.) served directly.
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Serve real files and directories directly.
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # Everything else goes through the front controller.
+    RewriteRule ^ index.php [L]
+</IfModule>
+
+# Do not expose dotfiles (.env, .htaccess, etc.).
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>

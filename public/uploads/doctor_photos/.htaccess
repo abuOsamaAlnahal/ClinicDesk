@@ -1,0 +1,20 @@
+# Doctor photos may be displayed directly in pages, but the folder must not be
+# browsable and must not execute scripts.
+#
+# Future responsibility: tighten allowed types once upload validation exists.
+
+Options -Indexes
+
+# Never execute uploaded files as code.
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
+<FilesMatch "\.(php|phtml|phar|cgi|pl|py|sh)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order deny,allow
+        Deny from all
+    </IfModule>
+</FilesMatch>

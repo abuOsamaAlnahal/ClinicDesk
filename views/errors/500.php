@@ -1,0 +1,4 @@
+<?php
+?>
+<h1>500 - Something went wrong</h1>
+<p>An unexpected error occurred. Please try again later.</p>
